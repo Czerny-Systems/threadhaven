@@ -1,0 +1,35 @@
+name: Publish packages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@czerny-systems'
+      - run: npm install
+        working-directory: packages/shared
+      - run: npm publish
+        working-directory: packages/shared
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  publish-nuget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Pack and push NuGet package
+        run: |
+          CSPROJ=$(find apps -path '*api*' -name '*.csproj' | head -n 1)
+          echo "Packing $CSPROJ"
+          dotnet pack "$CSPROJ" -c Release -o ./nupkg
+          dotnet nuget push "./nupkg/*.nupkg" --api-key "${{ secrets.GITHUB_TOKEN }}" --source "https://nuget.pkg.github.com/Czerny-Systems/index.json" --skip-duplicate
