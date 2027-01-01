@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./apps/api
+    ports: ["5080:8080"]
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+  web:
+    build: ./apps/web
+    ports: ["8083:80"]
+    depends_on: [api]

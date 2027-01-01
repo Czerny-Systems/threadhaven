@@ -1,0 +1,7 @@
+{
+  "name": "threadhaven",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Threadhaven sewing studio by Czerny Systems. https://www.czernysystems.com",
+  "workspaces": ["apps/web", "packages/shared"]
+}
