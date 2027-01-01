@@ -131,3 +131,44 @@ h2{margin:.2em 0 .6em} h3{margin:.2em 0 .5em;color:var(--rose-soft)}
   }
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Scissors page-cut: every page, consistent. Plum fabric veil parts
+   behind rose-gold scissors travelling a dashed stitch line. */
+.cut-overlay{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.cut-veil{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:
+    repeating-linear-gradient(45deg,rgba(232,180,160,.045) 0 2px,transparent 2px 7px),
+    repeating-linear-gradient(-45deg,rgba(232,180,160,.045) 0 2px,transparent 2px 7px),
+    radial-gradient(900px 600px at 80% 10%,rgba(201,123,99,.35),transparent 60%),
+    linear-gradient(150deg,var(--plum-700),var(--plum-900) 75%);
+  box-shadow:-18px 0 42px rgba(10,2,8,.55);
+}
+.cut-veil-label{
+  font-size:clamp(1.6rem,5vw,2.6rem);letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(243,217,207,.5);padding-left:.34em;
+}
+.cut-line{
+  position:absolute;left:0;right:0;height:0;transform:translateY(-1px);
+  border-top:3px dashed rgba(232,180,160,.75);
+  filter:drop-shadow(0 1px 3px rgba(10,2,8,.8));
+}
+.cut-edge{
+  position:absolute;left:0;height:2px;transform:translateY(-1px);
+  background:linear-gradient(90deg,transparent,var(--rose-soft));
+  box-shadow:0 0 12px rgba(243,217,207,.85);
+}
+.cut-scissors{position:absolute;will-change:left,transform;
+  filter:drop-shadow(0 10px 16px rgba(10,2,8,.6))}
+.cut-scissors-svg{display:block;overflow:visible}
+.thread-trail-dot{
+  position:fixed;z-index:89;width:5px;height:5px;border-radius:999px;
+  pointer-events:none;transform:translate(-50%,-50%);
+  background:var(--rose);opacity:.55;
+  box-shadow:0 0 7px rgba(232,180,160,.8);
+  animation:thread-fade .65s ease-out forwards;
+}
+@keyframes thread-fade{to{opacity:0;transform:translate(-50%,-50%) scale(.35)}}
+@media (prefers-reduced-motion:reduce){
+  .cut-overlay,.thread-trail-dot{display:none!important}
+}

@@ -21,7 +21,7 @@ for (const factor of [
   const page = await ctx.newPage();
   for (const view of VIEWS) {
     await page.goto(`${BASE}/?view=${view}`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(1200); // let the scissors cut finish
     const png = await page.screenshot({ type: "png" });
     await writeFile(join(OUT, `${view}-${factor.name}.png`), png);
     const b64 = png.toString("base64");

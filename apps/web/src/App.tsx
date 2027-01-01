@@ -6,6 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import Mannequin from "./components/Mannequin";
+import ScissorsCut from "./components/ScissorsCut";
 import {
   MEASUREMENT_RANGES, PLANS, REGIONAL_TIERS, MOOD_FACE, appointmentConflicts,
   dartIntake, economicOrderQty, fabricYardage, fitWarnings, garmentMeasures,
@@ -184,6 +185,8 @@ export default function App() {
 
   return (
     <div className="shell">
+      {/* Scissors cut the page open on load and every navigation. */}
+      <ScissorsCut cutKey={view} />
       <header className="topbar">
         <div className="brand"><span className="brand-mark" aria-hidden>T</span>
           <span>Threadhaven</span>

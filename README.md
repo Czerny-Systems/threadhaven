@@ -44,7 +44,7 @@ MP4, so the tour plays as an animated SVG here, on mobile too.*
 
 ## 1. What Threadhaven is
 
-Threadhaven is a complete sewing-studio system by Czerny Systems: a virtual mannequin that morphs to a client's real measurements, pattern grading mathematics, ease and fit analysis, fabric yardage estimation, project costing and pricing, client measurement profiles, fabric and notions inventory, client orders, fitting appointments, a pricing model with regional tiers, funny notifications, and an icon that goes through the whole spectrum of emotions when you slack.
+Threadhaven is a complete sewing-studio system by Czerny Systems: a virtual mannequin that morphs to a client's real measurements, pattern grading mathematics, ease and fit analysis, fabric yardage estimation, project costing and pricing, client measurement profiles, fabric and notions inventory, client orders, fitting appointments, a pricing model with regional tiers, funny notifications, and an icon that goes through the whole spectrum of emotions when you slack, and a pair of scissors that cuts every page open on every navigation.
 
 ## 2. The virtual mannequin
 
@@ -106,6 +106,8 @@ Happy, content, proud, worried, sad, angry after a week of slacking, sleeping af
 
 Plum and rose gold, one color family throughout. Neumorphism: inputs pressed in, buttons pressed out, globally, no white native controls. Liquid glass top bar and a beautifully on-theme floating mobile navbar with a raised center action, safe-area aware, reduced-motion respected.
 
+**The scissors cut every page open.** On load and on every navigation, consistently, a pair of rose-gold scissors travels a dashed stitch line across the screen, snipping as it goes, and the new page is revealed behind the cut as the plum fabric veil parts. About 850 milliseconds, eased, pointer-transparent, and disabled entirely under `prefers-reduced-motion`. A faint stitched thread trail follows a fine pointer. The cut mathematics is pure and unit-tested in `lib/scissors.ts`.
+
 ## 16. Architecture
 
 React, Vite, and TypeScript frontend; C# ASP.NET Core backend where the backend defines truth for sizing, grading, yardage, costing, and pricing; a shared TypeScript contracts package. Versioned API under /api/v1, problem details, rate limiting, security headers, configuration-driven CORS.
@@ -149,6 +151,18 @@ PostgreSQL persistence, real accounts, Stripe checkout, Web Push delivery, patte
 ## 25. Screenshot gallery
 
 Every screen, desktop and phone, captured from the running app.
+
+#### The scissors page-cut, mid-cut
+
+<p align="center"><img src="docs/screenshots/scissors-cut-phone.svg" alt="Threadhaven scissors cutting the page open on phone" width="320"></p>
+
+<details><summary>Scissors page-cut on desktop</summary>
+
+<img src="docs/screenshots/scissors-cut-desktop.svg" alt="Threadhaven scissors cutting the page open on desktop" width="100%">
+
+<img src="docs/screenshots/scissors-cut-mannequin-desktop.svg" alt="Threadhaven scissors cutting into the virtual mannequin page" width="100%">
+
+</details>
 
 #### Studio dashboard
 
