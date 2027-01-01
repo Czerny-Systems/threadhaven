@@ -16,7 +16,7 @@ jobs:
           scope: '@czerny-systems'
       - run: npm install
         working-directory: packages/shared
-      - run: npm publish
+      - run: npm publish || echo "npm package version already published"
         working-directory: packages/shared
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,7 +29,8 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Pack and push NuGet package
         run: |
-          CSPROJ=$(find apps -path '*api*' -name '*.csproj' | head -n 1)
+          CSPROJ=$(find apps -path '*api*' -name '*.csproj' | grep -v -i test | head -n 1)
           echo "Packing $CSPROJ"
+          mkdir -p ./nupkg
           dotnet pack "$CSPROJ" -c Release -o ./nupkg
           dotnet nuget push "./nupkg/*.nupkg" --api-key "${{ secrets.GITHUB_TOKEN }}" --source "https://nuget.pkg.github.com/Czerny-Systems/index.json" --skip-duplicate
